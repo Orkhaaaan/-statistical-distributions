@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-2: #f3f3f1;
+  --ink: #15181d;
+  --ink-2: #3c424c;
+  --muted: #6b7280;
+  --line: #e4e4e0;
+  --accent: #15181d;
+
+  /* signature colors — one per distribution, used everywhere */
+  --c-normal: #7b818c;
+  --c-chisq: #2563eb;
+  --c-t: #0d9488;
+  --c-f: #ea7a1a;
+  --c-reject: #dc2626;
+  --c-good: #16a34a;
+}
+
+.dark {
+  --bg: #0e1013;
+  --surface: #15181d;
+  --surface-2: #1c2027;
+  --ink: #eceef1;
+  --ink-2: #c3c8d0;
+  --muted: #8b93a0;
+  --line: #2a2f37;
+  --accent: #eceef1;
+
+  --c-normal: #a2a8b3;
+  --c-chisq: #5b8cff;
+  --c-t: #2dd4bf;
+  --c-f: #fb9a43;
+  --c-reject: #f87171;
+  --c-good: #4ade80;
+}
+
+@theme inline {
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-normal: var(--c-normal);
+  --color-chisq: var(--c-chisq);
+  --color-t: var(--c-t);
+  --color-f: var(--c-f);
+  --color-reject: var(--c-reject);
+  --color-good: var(--c-good);
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  min-height: 100vh;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+::selection {
+  background: color-mix(in srgb, var(--c-chisq) 25%, transparent);
+}
+:focus-visible {
+  outline: 2px solid var(--c-chisq);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* range slider, themed with the distribution color (set --thumb on the element) */
+input[type='range'].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--thumb) var(--fill), var(--line) var(--fill));
+}
+input[type='range'].slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--thumb) var(--fill), var(--line) var(--fill));
+}
+input[type='range'].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--thumb);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+input[type='range'].slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--thumb);
+}
+
+.katex { font-size: 1.05em; }
+.katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ---------- print (course report) ---------- */
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+  :root, .dark {
+    --bg: #fff; --surface: #fff; --surface-2: #f5f5f5; --ink: #000; --ink-2: #222; --muted: #555; --line: #ccc;
+    --c-normal: #6b7280; --c-chisq: #1d4ed8; --c-t: #0f766e; --c-f: #c2410c;
+  }
+}
